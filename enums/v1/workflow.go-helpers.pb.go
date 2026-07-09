@@ -260,6 +260,7 @@ var (
 		"HistorySizeTooLarge":  1,
 		"TooManyHistoryEvents": 2,
 		"TooManyUpdates":       3,
+		"TooManySignals":       5,
 	}
 )
 

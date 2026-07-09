@@ -954,6 +954,8 @@ const (
 	SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_HISTORY_EVENTS SuggestContinueAsNewReason = 2
 	// Workflow's count of completed plus in-flight updates is too large.
 	SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES SuggestContinueAsNewReason = 3
+	// Workflow's signal count is approaching the configured maximum signals per execution.
+	SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_SIGNALS SuggestContinueAsNewReason = 5
 )
 
 // Enum value maps for SuggestContinueAsNewReason.
@@ -963,12 +965,14 @@ var (
 		1: "SUGGEST_CONTINUE_AS_NEW_REASON_HISTORY_SIZE_TOO_LARGE",
 		2: "SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_HISTORY_EVENTS",
 		3: "SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES",
+		5: "SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_SIGNALS",
 	}
 	SuggestContinueAsNewReason_value = map[string]int32{
 		"SUGGEST_CONTINUE_AS_NEW_REASON_UNSPECIFIED":             0,
 		"SUGGEST_CONTINUE_AS_NEW_REASON_HISTORY_SIZE_TOO_LARGE":  1,
 		"SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_HISTORY_EVENTS": 2,
 		"SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES":        3,
+		"SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_SIGNALS":        5,
 	}
 )
 
@@ -988,6 +992,8 @@ func (x SuggestContinueAsNewReason) String() string {
 		return "TooManyHistoryEvents"
 	case SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES:
 		return "TooManyUpdates"
+	case SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_SIGNALS:
+		return "TooManySignals"
 	default:
 		return strconv.Itoa(int(x))
 	}
@@ -1085,12 +1091,13 @@ const file_temporal_api_enums_v1_workflow_proto_rawDesc = "" +
 	"\x1fContinueAsNewVersioningBehavior\x123\n" +
 	"/CONTINUE_AS_NEW_VERSIONING_BEHAVIOR_UNSPECIFIED\x10\x00\x124\n" +
 	"0CONTINUE_AS_NEW_VERSIONING_BEHAVIOR_AUTO_UPGRADE\x10\x01\x12;\n" +
-	"7CONTINUE_AS_NEW_VERSIONING_BEHAVIOR_USE_RAMPING_VERSION\x10\x02*\xc7\x02\n" +
+	"7CONTINUE_AS_NEW_VERSIONING_BEHAVIOR_USE_RAMPING_VERSION\x10\x02*\xfc\x02\n" +
 	"\x1aSuggestContinueAsNewReason\x12.\n" +
 	"*SUGGEST_CONTINUE_AS_NEW_REASON_UNSPECIFIED\x10\x00\x129\n" +
 	"5SUGGEST_CONTINUE_AS_NEW_REASON_HISTORY_SIZE_TOO_LARGE\x10\x01\x12:\n" +
 	"6SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_HISTORY_EVENTS\x10\x02\x123\n" +
-	"/SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES\x10\x03\"\x04\b\x04\x10\x04*GSUGGEST_CONTINUE_AS_NEW_REASON_TARGET_WORKER_DEPLOYMENT_VERSION_CHANGEDB\x85\x01\n" +
+	"/SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_UPDATES\x10\x03\x123\n" +
+	"/SUGGEST_CONTINUE_AS_NEW_REASON_TOO_MANY_SIGNALS\x10\x05\"\x04\b\x04\x10\x04*GSUGGEST_CONTINUE_AS_NEW_REASON_TARGET_WORKER_DEPLOYMENT_VERSION_CHANGEDB\x85\x01\n" +
 	"\x18io.temporal.api.enums.v1B\rWorkflowProtoP\x01Z!go.temporal.io/api/enums/v1;enums\xaa\x02\x17Temporalio.Api.Enums.V1\xea\x02\x1aTemporalio::Api::Enums::V1b\x06proto3"
 
 var (
